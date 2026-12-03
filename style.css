@@ -1,0 +1,84 @@
+:root {
+    --azul: #1f4d7a;
+    --azul-claro: #eaf2f8;
+    --fundo: #f5f7fa;
+    --texto: #263238;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+header {
+    padding: 24px;
+    text-align: center;
+    color: white;
+    background: var(--azul);
+}
+
+header h1,
+header p {
+    margin: 6px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 18px;
+    color: white;
+    background: var(--azul);
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163957;
+}
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.titulo-secao {
+    color: var(--azul);
+}
+
+.lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    padding: 16px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+.mensagem.erro {
+    padding: 12px;
+    border-radius: 6px;
+    color: #8a1c1c;
+    background: #fdeaea;
+}
