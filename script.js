@@ -1,13 +1,15 @@
 const API_URL_ALUNOS = "http://localhost:5093/api/alunos";
 const API_URL_LIVROS = "http://localhost:5093/api/livros";
 
-const btnInicio = document.getElementById("btnInicio");
 const btnListarAlunos = document.getElementById("btnListarAlunos");
 const btnListarLivros = document.getElementById("btnListarLivros");
+
 const resultado = document.getElementById("resultado");
 
 async function buscarAlunos() {
+
     try {
+
         resultado.textContent = "Carregando alunos...";
 
         const resposta = await fetch(API_URL_ALUNOS);
@@ -17,46 +19,88 @@ async function buscarAlunos() {
         }
 
         const alunos = await resposta.json();
+
         exibirAlunos(alunos);
-    } catch (erro) {
-        console.error(erro);
-        resultado.innerHTML = '<p class="mensagem erro">Erro ao carregar os alunos.</p>';
+
     }
+    catch (erro) {
+
+        console.error("Erro ao buscar alunos:", erro);
+
+        resultado.textContent =
+            "Erro ao carregar os alunos. Verifique se a API está funcionando.";
+
+    }
+
 }
+
 
 function exibirAlunos(alunos) {
+
     resultado.innerHTML = "";
 
-    if (!Array.isArray(alunos) || alunos.length === 0) {
+    if (alunos.length === 0) {
+
         resultado.textContent = "Nenhum aluno encontrado.";
+
         return;
+
     }
 
-    resultado.innerHTML = `
-        <h2 class="titulo-secao">Alunos cadastrados</h2>
-        <div class="lista" id="listaAlunos"></div>
-    `;
+    const titulo = document.createElement("h2");
 
-    const lista = document.getElementById("listaAlunos");
+    titulo.textContent = "Alunos cadastrados";
+
+    resultado.appendChild(titulo);
 
     alunos.forEach(aluno => {
+
         const card = document.createElement("div");
-        card.classList.add("card");
 
-        card.innerHTML = `
-            <h3>${escapeHtml(aluno.nome) || "Aluno"}</h3>
-            <p><strong>Matrícula:</strong> ${escapeHtml(aluno.matricula) || "-"}</p>
-            <p><strong>E-mail:</strong> ${escapeHtml(aluno.email) || "-"}</p>
-            <p><strong>Telefone:</strong> ${escapeHtml(aluno.telefone) || "-"}</p>
-            <p><strong>Nascimento:</strong> ${escapeHtml(aluno.dataNascimento) || "-"}</p>
-        `;
+        card.classList.add("card-aluno");
 
-        lista.appendChild(card);
+        const nome = document.createElement("h3");
+
+        nome.textContent = aluno.nome;
+
+        const matricula = document.createElement("p");
+
+        matricula.textContent = "Matrícula: " + aluno.matricula;
+
+        const email = document.createElement("p");
+
+        email.textContent = "E-mail: " + aluno.email;
+
+        const telefone = document.createElement("p");
+
+        telefone.textContent = "Telefone: " + aluno.telefone;
+
+        const dataNascimento = document.createElement("p");
+
+        dataNascimento.textContent = "Data de nascimento: " + aluno.dataNascimento;
+
+        card.appendChild(nome);
+
+        card.appendChild(matricula);
+
+        card.appendChild(email);
+
+        card.appendChild(telefone);
+
+        card.appendChild(dataNascimento);
+
+        resultado.appendChild(card);
+
     });
+
 }
 
+
+
 async function buscarLivros() {
+
     try {
+
         resultado.textContent = "Carregando livros...";
 
         const resposta = await fetch(API_URL_LIVROS);
@@ -66,58 +110,91 @@ async function buscarLivros() {
         }
 
         const livros = await resposta.json();
+
         exibirLivros(livros);
-    } catch (erro) {
-        console.error(erro);
-        resultado.innerHTML = '<p class="mensagem erro">Erro ao carregar os livros.</p>';
+
     }
+    catch (erro) {
+
+        console.error("Erro ao buscar livros:", erro);
+
+        resultado.textContent =
+            "Erro ao carregar os livros. Verifique se a API está funcionando.";
+
+    }
+
 }
+
+
 
 function exibirLivros(livros) {
+
     resultado.innerHTML = "";
 
-    if (!Array.isArray(livros) || livros.length === 0) {
+    if (livros.length === 0) {
+
         resultado.textContent = "Nenhum livro encontrado.";
+
         return;
+
     }
 
-    resultado.innerHTML = `
-        <h2 class="titulo-secao">Livros cadastrados</h2>
-        <div class="lista" id="listaLivros"></div>
-    `;
+    const titulo = document.createElement("h2");
 
-    const lista = document.getElementById("listaLivros");
+    titulo.textContent = "Livros cadastrados";
+
+    resultado.appendChild(titulo);
 
     livros.forEach(livro => {
+
         const card = document.createElement("div");
-        card.classList.add("card");
 
-        card.innerHTML = `
-            <h3>${escapeHtml(livro.titulo) || "Livro"}</h3>
-            <p><strong>Autor:</strong> ${escapeHtml(livro.autor) || "-"}</p>
-            <p><strong>Editora:</strong> ${escapeHtml(livro.editora) || "-"}</p>
-            <p><strong>Ano:</strong> ${escapeHtml(livro.anoPublicacao) || "-"}</p>
-        `;
+        card.classList.add("card-livro");
 
-        lista.appendChild(card);
+        const tituloLivro = document.createElement("h3");
+
+        tituloLivro.textContent = livro.titulo;
+
+        const editora = document.createElement("p");
+
+        editora.textContent = "Editora: " + livro.editora;
+
+        const autora = document.createElement("p");
+
+        autora.textContent = "Autora: " + livro.autora;
+
+        const isbn = document.createElement("p");
+
+        isbn.textContent = "ISBN: " + livro.isbn;
+
+        const quantidadeTotal = document.createElement("p");
+
+        quantidadeTotal.textContent = "Quantidade total: " + livro.quantidadeTotal;
+
+        const quantidadeDisponivel = document.createElement("p");
+
+        quantidadeDisponivel.textContent = "Quantidade disponível: " + livro.quantidadeDisponivel;
+
+        card.appendChild(tituloLivro);
+
+        card.appendChild(editora);
+
+        card.appendChild(autora);
+
+        card.appendChild(isbn);
+
+        card.appendChild(quantidadeTotal);
+
+        card.appendChild(quantidadeDisponivel);
+
+        resultado.appendChild(card);
+
     });
+
 }
 
-function escapeHtml(valor) {
-    if (valor === null || valor === undefined) return "";
 
-    return String(valor)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
 
-function mostrarInicio() {
-    resultado.innerHTML = "";
-}
-
-btnInicio.addEventListener("click", mostrarInicio);
 btnListarAlunos.addEventListener("click", buscarAlunos);
+
 btnListarLivros.addEventListener("click", buscarLivros);
